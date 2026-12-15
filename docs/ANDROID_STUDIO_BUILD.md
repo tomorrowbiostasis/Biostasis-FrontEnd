@@ -14,7 +14,7 @@ This guide explains how to build and run the Biostasis React Native app in Andro
    - If Gradle fails to find the right JDK, uncomment and set `org.gradle.java.home` in `android/gradle.properties`.
 
 3. **Android Studio** with:
-   - Android SDK (compileSdk 35, targetSdk 34)
+   - Android SDK (compileSdk 36, targetSdk 36)
    - NDK (version 26.1.10909125 or compatible)
    - Android SDK Build-Tools 35.0.0
 
