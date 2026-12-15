@@ -48,16 +48,23 @@
             <data android:scheme="biostasis" />
             <data android:scheme="tomorrowbio" />
         </intent-filter>
-        <!-- Health Connect permission rationale (Android 13 and lower) -->
+      </activity>
+      <!-- Health Connect privacy policy link (Android 13 and lower) -->
+      <activity
+        android:name=".HealthPermissionsRationaleActivity"
+        android:exported="true"
+        android:excludeFromRecents="true"
+        android:taskAffinity=""
+        android:theme="@android:style/Theme.Translucent.NoTitleBar">
         <intent-filter>
             <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
         </intent-filter>
       </activity>
-      <!-- Health Connect permission rationale (Android 14 and higher) -->
+      <!-- Health Connect privacy policy link (Android 14 and higher) -->
       <activity-alias
         android:name="ViewPermissionUsageActivity"
         android:exported="true"
-        android:targetActivity=".MainActivity"
+        android:targetActivity=".HealthPermissionsRationaleActivity"
         android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
         <intent-filter>
             <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
