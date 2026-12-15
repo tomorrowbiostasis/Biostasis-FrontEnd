@@ -764,7 +764,7 @@ const translations = {
           sourceLabel: 'Monitoring source',
           sourceBio: 'Health app',
           sourceBioIos: 'Apple Health',
-          sourceBioAndroid: 'Google Fit',
+          sourceBioAndroid: 'Health Connect',
           healthDataLabel: 'Data status',
           healthDataConnected: 'Receiving recent data',
           healthDataMissing: 'Waiting for recent data',
@@ -853,9 +853,9 @@ const translations = {
           subtitle:
             'Allow notifications, location, and Health app access before you continue.',
           subtitleAndroid:
-            'Allow notifications, location, and Google Fit access before you continue.',
+            'Allow notifications, location, and Health Connect access before you continue.',
           googleFitOnlySubtitle:
-            'Notifications and location are already allowed. Approve Google Fit access to finish setup.',
+            'Notifications and location are already allowed. Approve Health Connect access to finish setup.',
           notificationsTitle: 'Notifications',
           notificationsSubtitle:
             'Needed so the mobile app can send check-ins and emergency alerts.',
@@ -866,7 +866,7 @@ const translations = {
           healthSubtitleIos:
             'Connect Apple Health so the mobile app can verify recent health and movement signals.',
           healthSubtitleAndroid:
-            'Connect Google Fit so the mobile app can verify recent health and movement signals.',
+            'Connect Health Connect so the mobile app can verify recent health and movement signals.',
           healthOptionalHint:
             'You can continue after Health app access is connected, even if recent data has not appeared yet.',
           required: 'Required',
@@ -877,24 +877,24 @@ const translations = {
           connectAction: 'Connect',
           checkHealthAction: 'Check health access',
           healthCheckSuccess: 'Health access confirmed',
-          healthCheckSuccessAndroid: 'Google Fit access confirmed',
+          healthCheckSuccessAndroid: 'Health Connect access confirmed',
           healthCheckFailed:
             "We couldn't confirm Health app access yet. Check permissions and try again.",
           healthCheckFailedAndroid:
-            "We couldn't confirm Google Fit access yet. Approve access from the Google sign-in prompt and try again.",
-          googleFitAccessTitle: 'Approve Google Fit access',
+            "We couldn't confirm Health Connect access yet. Allow heart rate, steps and background access in Health Connect, then try again.",
+          googleFitAccessTitle: 'Approve Health Connect access',
           googleFitAccessDescription:
-            'Health data tracking can be on in Google Fit, but Tomorrow Bio still needs separate access. When the Google sign-in window opens, choose your account and approve access.',
+            'Tomorrow Bio needs to read heart rate and steps from Health Connect, including while the app is in the background. Allow all requested permissions, then try again.',
           googleFitAuthCancelled:
-            'Google Fit sign-in was cancelled. Choose your account and approve access when prompted.',
-          openGoogleFit: 'Open Google Fit',
+            'Health Connect access was not granted. Allow heart rate, steps and background access when prompted.',
+          openGoogleFit: 'Open Health Connect',
           tryGoogleFitAgain: 'Try again',
           googleFitMissing:
-            'Google Fit is not installed. Install Google Fit from Google Play, sign in, then try again.',
-          googlePlayServicesTitle: 'Google Play services needs attention',
+            'Health Connect is not available on this device.',
+          googlePlayServicesTitle: 'Health Connect needed',
           googlePlayServicesMissing:
-            'Google Play services are missing or disabled. Update Google Play services, then try again.',
-          openGooglePlayServicesSettings: 'Open Play services settings',
+            'Health Connect is missing or out of date. Install or update it from Google Play, then try again.',
+          openGooglePlayServicesSettings: 'Open Google Play',
           allowedAction: 'Allowed',
           connectedAction: 'Connected',
           allSetTitle: 'Required permissions are already in place',
@@ -993,16 +993,16 @@ const translations = {
             "Your wearable device should be paired with your iPhone in order to sync your health data. Please make sure it's properly paired. If not, follow the instructions in the device's companion app.",
         },
         googleFit: {
-          title: 'Authenticate Google Fit',
+          title: 'Connect Health Connect',
           description:
-            'Uses health data from Google Fit or a connected wearable.',
-          connect: 'Connect app to Google Fit',
+            'Uses health data from Health Connect or a connected wearable.',
+          connect: 'Wearable app syncs to Health Connect',
           alertTitle1: 'Authenticate',
           alertDescription1:
-            "Please authenticate Google Fit to let Tomorrow.bio access recent health data. If you don't have Google Fit installed, please install it first from Google Play.",
-          alertTitle2: 'Add Google Fit',
+            'Please allow Tomorrow.bio to read heart rate and steps in Health Connect, including in the background. If Health Connect is missing, install it from Google Play.',
+          alertTitle2: 'Sync your wearable to Health Connect',
           alertDescription2:
-            'Please open the Preferences section in your watch / fitness band companion app. Then find a section saying Add Accounts or similar. Choose Google Fit and then pass the authorization process.',
+            'Open your watch or fitness band companion app and turn on syncing to Health Connect, so your heart rate and steps reach Tomorrow.bio.',
         },
         backgroundModes: {
           title: 'Enable background modes',

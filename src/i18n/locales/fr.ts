@@ -441,16 +441,16 @@ const translations: ITranslation = {
             "Votre appareil portable doit être appairé avec votre iPhone afin de synchroniser vos données de santé. Veuillez vérifier qu’il est bien appairé. Sinon, suivez les instructions dans l’application compagnon de l’appareil.",
         },
         googleFit: {
-          title: 'Authentifier Google Fit',
+          title: 'Connecter Health Connect',
           description:
-            "Nous utilisons Google Fit pour récupérer vos données de santé. Veuillez vous authentifier et configurer l'application compagnon de l'appareil. Certains appareils ne peuvent pas se synchroniser avec Google Fit. Dans ce cas, veuillez choisir le système de déclenchement basé sur le temps",
-          connect: "Connecter l'application à Google Fit",
+            "Nous utilisons Health Connect pour récupérer vos données de santé. Autorisez l'accès et activez la synchronisation de l'application compagnon de votre appareil avec Health Connect.",
+          connect: "L'application du bracelet se synchronise avec Health Connect",
           alertTitle1: 'Authentifier',
           alertDescription1:
-            "Veuillez authentifier Google Fit pour permettre à Biostasis d'accéder aux données de santé de votre enregistreur. Si l'application Google Fit n'est pas installée sur votre ordinateur, veuillez d'abord l'installer à partir de Google Play",
-          alertTitle2: 'Ajouter Google Fit',
+            "Autorisez Biostasis à lire la fréquence cardiaque et les pas dans Health Connect, y compris en arrière-plan. Si Health Connect n'est pas installé, installez-le depuis Google Play.",
+          alertTitle2: 'Synchroniser votre appareil avec Health Connect',
           alertDescription2:
-            "Veuillez ouvrir la section Préférences dans l'application compagnon de votre montre/bandeau de fitness. Trouvez ensuite une section intitulée Ajouter des comptes ou similaire. Choisissez Google Fit et passez le processus d'autorisation",
+            "Ouvrez l'application compagnon de votre montre ou bracelet et activez la synchronisation avec Health Connect.",
         },
         backgroundModes: {
           title: "Activer les modes d'arrière-plan",

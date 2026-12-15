@@ -9,6 +9,8 @@ import com.facebook.react.ReactActivity;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.security.ProviderInstaller;
 
+import dev.matinzd.healthconnect.permissions.HealthConnectPermissionDelegate;
+
 import org.devio.rn.splashscreen.SplashScreen;
 
 public class MainActivity extends ReactActivity implements ProviderInstaller.ProviderInstallListener {
@@ -33,6 +35,10 @@ public class MainActivity extends ReactActivity implements ProviderInstaller.Pro
          * savedInstanceState -> null
         */
         super.onCreate(null);
+        // Health Connect's permission dialog returns through an activity result
+        // launcher, which has to be registered while the activity is created.
+        HealthConnectPermissionDelegate.INSTANCE.setPermissionDelegate(
+                this, "com.google.android.apps.healthdata");
         ProviderInstaller.installIfNeededAsync(this, this);
   }
 

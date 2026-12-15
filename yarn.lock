@@ -8303,7 +8303,7 @@ __metadata:
     react-native-geolocation-service: ^5.3.1
     react-native-gesture-handler: 2.23.1
     react-native-get-random-values: ^1.11.0
-    react-native-google-fit: ^0.21.0
+    react-native-health-connect: 4.1.7
     react-native-inappbrowser-reborn: ^3.6.3
     react-native-keyboard-aware-scroll-view: ^0.9.5
     react-native-linear-gradient: ^2.8.3
@@ -13883,13 +13883,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"moment@npm:^2.29.4":
-  version: 2.30.1
-  resolution: "moment@npm:2.30.1"
-  checksum: 859236bab1e88c3e5802afcf797fc801acdbd0ee509d34ea3df6eea21eb6bcc2abd4ae4e4e64aa7c986aa6cba563c6e62806218e6412a765010712e5fa121ba6
-  languageName: node
-  linkType: hard
-
 "ms@npm:2.0.0":
   version: 2.0.0
   resolution: "ms@npm:2.0.0"
@@ -15379,14 +15372,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-google-fit@npm:^0.21.0":
-  version: 0.21.0
-  resolution: "react-native-google-fit@npm:0.21.0"
-  dependencies:
-    moment: ^2.29.4
+"react-native-health-connect@npm:4.1.7":
+  version: 4.1.7
+  resolution: "react-native-health-connect@npm:4.1.7"
   peerDependencies:
-    react-native: ">=0.60.0"
-  checksum: c04e952662d21319b21593641ddc3bbb9a2258be7378c0d8e1a4f84f5fde6bb4bc4c02297d32a67fb65439982995ab16b4153262ce56ee3d3a800c8021752708
+    "@expo/config-plugins": ">= 6.0.2"
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  peerDependenciesMeta:
+    "@expo/config-plugins":
+      optional: true
+    expo:
+      optional: true
+  checksum: a76743cfe161d2d1fd9a6404469305b50fa702d5a18d5e457e4d64793ddfaab69253a1acf91af913b592629b6b07c14cb46dacec446b8112cbe7db4a385b9231
   languageName: node
   linkType: hard
 

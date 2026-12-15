@@ -39,7 +39,7 @@ import {
   saveSleepSchedule,
   SleepSchedule,
 } from '~/services/SleepSchedule.service';
-import {useGoogleFitAuthStatus} from '~/hooks/UseGoogleFitAuthStatus.hook';
+import {useHealthConnectAuthStatus} from '~/hooks/UseHealthConnectAuthStatus.hook';
 import {
   getGoogleMapsUrl,
   getLocation,
@@ -50,10 +50,9 @@ import {
 } from '~/services/Location.service';
 import {timestampToISOWithOffset} from '~/services/TimeSlot.service/LocalToApi';
 import {
-  getGoogleFitAvailability,
-  openGoogleFit,
-  openGooglePlayServicesSettings,
-} from '~/services/DeviceSignals.service';
+  getHealthConnectAvailability,
+  openHealthConnectSettings,
+} from '~/services/HealthConnect.service';
 import {
   checkNotificationPermissions,
   hasNotificationPermission,
@@ -138,8 +137,8 @@ const GuidedMonitoringSetupSheet = ({
   const dispatch = useAppDispatch();
   const health = useAppSelector(state => state.health.data);
   const user = useAppSelector(state => state.user.user);
-  const {authorizeGoogleFitDetailed, isGoogleFitAuthorized} =
-    useGoogleFitAuthStatus();
+  const {authorizeHealthConnectDetailed, isHealthConnectAuthorized} =
+    useHealthConnectAuthStatus();
   const [step, setStep] = useState<GuidedMonitoringStep>(1);
   const [positiveInfoPeriod, setPositiveInfoPeriod] = useState(
     defaultPositiveInfoPeriod,
@@ -178,13 +177,13 @@ const GuidedMonitoringSetupSheet = ({
     Platform.OS === 'ios'
       ? !!user.pulseBasedTriggerIOSHealthPermissions ||
         !!user.pulseBasedTriggerIOSAppleWatchPaired
-      : // Android: reflect the actual device-level Google Fit grant only.
+      : // Android: reflect the actual device-level Health Connect grant only.
         // The server-synced checklist flags (pulseBasedTriggerGoogleFitAuthenticated /
         // pulseBasedTriggerConnectedToGoogleFit) persist across devices and would
         // show "Connected" even when this device never completed the native consent,
-        // leaving recentBioData() unable to query Fit. Gating on isGoogleFitAuthorized
+        // leaving recentBioData() unable to read. Gating on isHealthConnectAuthorized
         // keeps the badge honest and lets the tile prompt the native dialog.
-        isGoogleFitAuthorized;
+        isHealthConnectAuthorized;
   // Verified access on this device: the sheet's own check succeeded, or the
   // platform reports a live grant. This is what gates Continue AND what hides
   // the health tile — the two must never diverge.
@@ -579,8 +578,8 @@ const GuidedMonitoringSetupSheet = ({
       return;
     }
 
-    const googleFitAvailability = await getGoogleFitAvailability();
-    if (googleFitAvailability === 'googleFitMissing') {
+    const healthConnectAvailability = await getHealthConnectAvailability();
+    if (healthConnectAvailability === 'unsupported') {
       healthCheckResolvedRef.current = true;
       clearHealthCheckTimeout();
       setActivePermissionAction(null);
@@ -592,7 +591,7 @@ const GuidedMonitoringSetupSheet = ({
       return;
     }
 
-    if (googleFitAvailability === 'googlePlayServicesMissing') {
+    if (healthConnectAvailability !== 'available') {
       healthCheckResolvedRef.current = true;
       clearHealthCheckTimeout();
       setActivePermissionAction(null);
@@ -610,7 +609,7 @@ const GuidedMonitoringSetupSheet = ({
               'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.openGooglePlayServicesSettings',
             ),
             onPress: () => {
-              openGooglePlayServicesSettings();
+              openHealthConnectSettings();
             },
           },
         ],
@@ -618,7 +617,7 @@ const GuidedMonitoringSetupSheet = ({
       return;
     }
 
-    const authResult = await authorizeGoogleFitDetailed();
+    const authResult = await authorizeHealthConnectDetailed();
     if (authResult.success) {
       dispatch(updateUser({pulseBasedTriggerGoogleFitAuthenticated: true}));
       finishHealthPermissionCheck(true);
@@ -630,7 +629,7 @@ const GuidedMonitoringSetupSheet = ({
       healthCheckResolvedRef.current = false;
       healthCheckTimedOutRef.current = false;
 
-      const retryResult = await authorizeGoogleFitDetailed();
+      const retryResult = await authorizeHealthConnectDetailed();
       if (retryResult.success) {
         dispatch(updateUser({pulseBasedTriggerGoogleFitAuthenticated: true}));
         finishHealthPermissionCheck(true);
@@ -665,7 +664,7 @@ const GuidedMonitoringSetupSheet = ({
             'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.openGoogleFit',
           ),
           onPress: () => {
-            openGoogleFit().then(opened => {
+            openHealthConnectSettings().then(opened => {
               if (!opened) {
                 ToastService.warning(
                   t(
@@ -685,7 +684,7 @@ const GuidedMonitoringSetupSheet = ({
       ],
     );
   }, [
-    authorizeGoogleFitDetailed,
+    authorizeHealthConnectDetailed,
     clearHealthCheckTimeout,
     dispatch,
     finishHealthPermissionCheck,
@@ -751,7 +750,7 @@ const GuidedMonitoringSetupSheet = ({
       const showNotificationStatus = notificationsGranted;
       const showLocationStatus = locationGranted;
       const showHealthStatus = healthConnectionReady;
-      const onlyGoogleFitRemaining =
+      const onlyHealthConnectRemaining =
         Platform.OS === 'android' &&
         showHealthTile &&
         notificationsGranted &&
@@ -759,7 +758,7 @@ const GuidedMonitoringSetupSheet = ({
       const permissionsSubtitle =
         Platform.OS === 'android'
           ? t(
-              onlyGoogleFitRemaining
+              onlyHealthConnectRemaining
                 ? 'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.googleFitOnlySubtitle'
                 : 'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.subtitleAndroid',
             )

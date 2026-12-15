@@ -442,16 +442,16 @@ const translations: ITranslation = {
             "Tu dispositivo portátil debe estar emparejado con tu iPhone para sincronizar tus datos de salud. Asegúrate de que esté correctamente emparejado. Si no lo está, sigue las instrucciones en la aplicación complementaria del dispositivo.",
         },
         googleFit: {
-          title: 'Autenticar Google Fit',
+          title: 'Conectar Health Connect',
           description:
-            'Utilizamos Google Fit para recuperar tus datos de salud. Autentifícate y configura la aplicación complementaria del dispositivo. Algunos dispositivos no pueden sincronizarse con Google Fit. En tal caso, selecciona el sistema de activación basado en el tiempo',
-          connect: 'Conectar aplicación a Google Fit',
+            'Utilizamos Health Connect para obtener tus datos de salud. Permite el acceso y activa la sincronización de la aplicación complementaria de tu dispositivo con Health Connect.',
+          connect: 'La aplicación del wearable sincroniza con Health Connect',
           alertTitle1: 'Autenticar',
           alertDescription1:
-            'Por favor, autentifica Google Fit para permitir que Biostasis acceda a los datos de salud de tu grabadora. Si no tiene instalada la aplicación Google Fit, instálela primero desde Google Play',
-          alertTitle2: 'Añadir Google Fit',
+            'Permite que Biostasis lea la frecuencia cardíaca y los pasos en Health Connect, también en segundo plano. Si no tienes Health Connect, instálalo desde Google Play.',
+          alertTitle2: 'Sincroniza tu wearable con Health Connect',
           alertDescription2:
-            'Abre la sección Preferencias de la aplicación complementaria de tu reloj o pulsera de fitness. A continuación, busca una sección que diga Añadir cuentas o similar. Elige Google Fit y pasa el proceso de autorización',
+            'Abre la aplicación complementaria de tu reloj o pulsera de fitness y activa la sincronización con Health Connect.',
         },
         backgroundModes: {
           title: 'Activar modos de fondo',

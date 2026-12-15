@@ -222,6 +222,9 @@ dependencies {
     implementation 'com.google.android.gms:play-services-base:18.2.0'
     implementation 'androidx.activity:activity:1.4.0'
     implementation 'androidx.fragment:fragment:1.4.0'
+    // DeviceSignalsModule checks the background-read feature with it. Version
+    // is forced in the root build.gradle, see the note there.
+    implementation 'androidx.health.connect:connect-client:1.1.0-beta01'
     implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.24')
 
     implementation platform('com.google.firebase:firebase-bom:34.14.1')

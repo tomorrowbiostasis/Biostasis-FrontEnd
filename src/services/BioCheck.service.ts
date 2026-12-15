@@ -1,13 +1,12 @@
 import {AsyncStorageService} from './AsyncStorage.service/AsyncStorage.service';
 import {AsyncStorageEnum} from './AsyncStorage.service/AsyncStorage.types';
 import {getUserPersistedSettings} from './AsyncStorage.service/helpers';
-import {recentBioDataResult} from './GoogleFit.service';
+import {recentBioDataResult} from './HealthConnect.service';
 import API from './API.service';
 import {stopBackgroundFetch, updateLocation} from './Background.service';
 import {navigate} from '~/navigators';
 import {Screens} from '~/models/Navigation.model';
 import i18n from '~/i18n/i18n';
-import {IBioData, TIME_FORMAT_OPTION} from './GoogleFit.types';
 import {NotificationTypesEnum} from '../constants/notification.constants';
 import {
   createNotificationChannels,
@@ -16,7 +15,7 @@ import {
 import {getTimeSettings, isPausedTime} from './Time.service';
 import {isSleepPaused} from './SleepSchedule.service';
 import {isAirplaneModeOn} from './DeviceSignals.service';
-import {IHealthData} from './BioCheck.types';
+import {IBioData, IHealthData, TIME_FORMAT_OPTION} from './BioCheck.types';
 import {recommendationSystem} from './Recommendation.service';
 import {AppState} from 'react-native';
 

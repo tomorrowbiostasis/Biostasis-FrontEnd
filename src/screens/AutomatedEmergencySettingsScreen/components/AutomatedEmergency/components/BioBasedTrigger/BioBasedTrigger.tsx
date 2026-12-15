@@ -13,14 +13,13 @@ import {
 import {IUser} from '~/redux/user/user.slice';
 import {updateUser} from '~/redux/user/thunks';
 import {setEmergencyCheckType} from '~/redux/automatedEmergency/automatedEmergency.slice';
-import {useGoogleFitAuthStatus} from '~/hooks/UseGoogleFitAuthStatus.hook';
+import {useHealthConnectAuthStatus} from '~/hooks/UseHealthConnectAuthStatus.hook';
 import useBioTriggerValid from '~/hooks/UseBioTriggerValid.hook';
 import ToastService from '~/services/Toast.service';
 import {
-  getGoogleFitAvailability,
-  openGoogleFit,
-  openGooglePlayServicesSettings,
-} from '~/services/DeviceSignals.service';
+  getHealthConnectAvailability,
+  openHealthConnectSettings,
+} from '~/services/HealthConnect.service';
 import EnvConfig from '~/services/Env.service';
 import {AsyncStorageService} from '~/services/AsyncStorage.service/AsyncStorage.service';
 import {AsyncStorageEnum} from '~/services/AsyncStorage.service/AsyncStorage.types';
@@ -48,8 +47,8 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
   const {navigate} = useNavigation();
   const dispatch = useAppDispatch();
   const {user} = useAppSelector(userSelector);
-  const {authorizeGoogleFitDetailed, isGoogleFitAuthorized, resetGoogleFit} =
-    useGoogleFitAuthStatus();
+  const {authorizeHealthConnectDetailed, isHealthConnectAuthorized, resetHealthConnect} =
+    useHealthConnectAuthStatus();
   const {regularPushNotification, positiveInfoPeriod} = useAppSelector(
     automatedEmergencySettingsSelector,
   );
@@ -222,7 +221,7 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
     [handleUpdateUser, t],
   );
 
-  const handleAuthorizeGoogleFit = useCallback(
+  const handleAuthorizeHealthConnect = useCallback(
     async (value: boolean) => {
       if (value) {
         Alert.alert(t('confirmAlert.title'), t('confirmAlert.text'), [
@@ -230,8 +229,9 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
           {
             text: t('common.ok'),
             onPress: async () => {
-              const googleFitAvailability = await getGoogleFitAvailability();
-              if (googleFitAvailability === 'googleFitMissing') {
+              const healthConnectAvailability =
+                await getHealthConnectAvailability();
+              if (healthConnectAvailability === 'unsupported') {
                 ToastService.warning(
                   t(
                     'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.googleFitMissing',
@@ -240,7 +240,7 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
                 return;
               }
 
-              if (googleFitAvailability === 'googlePlayServicesMissing') {
+              if (healthConnectAvailability !== 'available') {
                 Alert.alert(
                   t(
                     'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.googlePlayServicesTitle',
@@ -255,7 +255,7 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
                         'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.openGooglePlayServicesSettings',
                       ),
                       onPress: () => {
-                        openGooglePlayServicesSettings();
+                        openHealthConnectSettings();
                       },
                     },
                   ],
@@ -263,7 +263,7 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
                 return;
               }
 
-              const authResult = await authorizeGoogleFitDetailed();
+              const authResult = await authorizeHealthConnectDetailed();
               if (authResult.success) {
                 handleUpdateUser(
                   {pulseBasedTriggerGoogleFitAuthenticated: value},
@@ -273,7 +273,7 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
               }
 
               const retryAuthorization = async () => {
-                const retryResult = await authorizeGoogleFitDetailed();
+                const retryResult = await authorizeHealthConnectDetailed();
                 if (retryResult.success) {
                   handleUpdateUser(
                     {pulseBasedTriggerGoogleFitAuthenticated: value},
@@ -304,7 +304,7 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
                       'emergencyContactsSettings.automatedEmergencySettings.setupFlow.permissions.openGoogleFit',
                     ),
                     onPress: () => {
-                      openGoogleFit().then(opened => {
+                      openHealthConnectSettings().then(opened => {
                         if (!opened) {
                           ToastService.warning(
                             t(
@@ -327,11 +327,11 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
           },
         ]);
       } else {
-        await resetGoogleFit();
+        await resetHealthConnect();
         handleUpdateUser({pulseBasedTriggerGoogleFitAuthenticated: false}, true);
       }
     },
-    [authorizeGoogleFitDetailed, handleUpdateUser, resetGoogleFit, t],
+    [authorizeHealthConnectDetailed, handleUpdateUser, resetHealthConnect, t],
   );
 
   const infoAlert = (titleKey: string, descKey: string) => () =>
@@ -433,8 +433,8 @@ const BioBasedTrigger = ({embedded = false}: {embedded?: boolean}) => {
               label={t(
                 'emergencyContactsSettings.automatedEmergencySettings.bioTrigger.googleFit.title',
               )}
-              value={isGoogleFitAuthorized}
-              onChange={handleAuthorizeGoogleFit}
+              value={isHealthConnectAuthorized}
+              onChange={handleAuthorizeHealthConnect}
               onInfoPress={infoAlert(
                 'emergencyContactsSettings.automatedEmergencySettings.bioTrigger.googleFit.alertTitle1',
                 'emergencyContactsSettings.automatedEmergencySettings.bioTrigger.googleFit.alertDescription1',

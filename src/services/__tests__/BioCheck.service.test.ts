@@ -6,7 +6,7 @@ import {
   handleBioData,
   handlePositiveData,
 } from '../BioCheck.service';
-import {IBioData} from '../GoogleFit.types';
+import {IBioData} from '../BioCheck.types';
 import {IHealthData} from '../BioCheck.types';
 import {NotificationTypesEnum} from '../../constants/notification.constants';
 
@@ -37,19 +37,8 @@ jest.mock('react-native-device-info', () => ({
   isAirplaneMode: jest.fn().mockResolvedValue(false),
 }));
 
-jest.mock('react-native-google-fit', () => ({
-  __esModule: true,
-  default: {
-    authorize: jest.fn(),
-    getHeartRateSamples: jest.fn(),
-    getDailyStepCountSamples: jest.fn(),
-  },
-  BucketUnit: {HOUR: 'HOUR'},
-  Scopes: {FITNESS_ACTIVITY_READ: 'FITNESS_ACTIVITY_READ'},
-}));
-
 const mockRecentBioDataResult = jest.fn();
-jest.mock('../GoogleFit.service', () => ({
+jest.mock('../HealthConnect.service', () => ({
   recentBioDataResult: (...args: any[]) => mockRecentBioDataResult(...args),
 }));
 
@@ -320,7 +309,7 @@ describe('handleBioData — two-strike warning system', () => {
 });
 
 describe('checkForBioData — unavailable health integration', () => {
-  it('does not turn a Google Fit/auth failure into a no-data strike', async () => {
+  it('does not turn a Health Connect/auth failure into a no-data strike', async () => {
     await AsyncStorage.setItem(AsyncStorageEnum.ConsecutiveNoDataCount, '1');
     mockRecentBioDataResult.mockResolvedValue({
       status: 'unavailable',
