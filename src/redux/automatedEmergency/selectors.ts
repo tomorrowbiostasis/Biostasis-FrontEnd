@@ -1,3 +1,5 @@
+import {createSelector} from '@reduxjs/toolkit';
+
 import {ISpecificDateComponentItem} from '~/screens/SpecificTimePausedScreen/components/SpecificDateComponent/SpecificDateComponent';
 import {convertTimestampToDate} from '~/services/Date.service';
 import {RootState} from '../store';
@@ -17,6 +19,8 @@ export const smartDeviceSelector = (
 ): IAutomatedEmergencyState['smartDevice'] =>
   state.automatedEmergency.smartDevice;
 
+// Deliberately not memoized: AutomatedSystemListener re-evaluates whether
+// monitoring is paused right now each time this returns a new array.
 export const automatedEmergencyPausedTimesSelector = (
   state: RootState,
 ): ISpecificDateComponentItem[] =>
@@ -37,16 +41,18 @@ export const automatedEmergencyLastFailedESelector = (
   state: RootState,
 ): string | null => state.automatedEmergency.lastFailedEmergencyInternalId;
 
-export const automatedEmergencyActiveTimeSlots = (
-  state: RootState,
-): ISpecificDateComponentItem[] =>
-  state.automatedEmergency.specificPausedTimes
-    .filter(i => i.isActive)
-    .map(slot => ({
-      ...slot,
-      startTime: convertTimestampToDate(slot.startTime),
-      endTime: convertTimestampToDate(slot.endTime),
-    }));
+// Memoized: a new array per call would re-render its users on every store change.
+export const automatedEmergencyActiveTimeSlots = createSelector(
+  (state: RootState) => state.automatedEmergency.specificPausedTimes,
+  (specificPausedTimes): ISpecificDateComponentItem[] =>
+    specificPausedTimes
+      .filter(i => i.isActive)
+      .map(slot => ({
+        ...slot,
+        startTime: convertTimestampToDate(slot.startTime),
+        endTime: convertTimestampToDate(slot.endTime),
+      })),
+);
 
 export const timeSlotPatchLoading = (state: RootState): boolean =>
   state.automatedEmergency.patchLoading;
