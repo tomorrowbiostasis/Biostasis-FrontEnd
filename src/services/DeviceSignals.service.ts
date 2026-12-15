@@ -117,15 +117,6 @@ export const isAirplaneModeOn = async (): Promise<boolean> => {
   }
 };
 
-const GOOGLE_FIT_PACKAGE = 'com.google.android.apps.fitness';
-const GOOGLE_PLAY_SERVICES_PACKAGE = 'com.google.android.gms';
-
-export type GoogleFitAvailability =
-  | 'available'
-  | 'googleFitMissing'
-  | 'googlePlayServicesMissing'
-  | 'unknown';
-
 export const isAndroidPackageInstalled = async (
   packageName: string,
 ): Promise<boolean> => {
@@ -145,32 +136,6 @@ export const isAndroidPackageInstalled = async (
 
   return false;
 };
-
-export const getGoogleFitAvailability =
-  async (): Promise<GoogleFitAvailability> => {
-    if (Platform.OS !== 'android') {
-      return 'available';
-    }
-
-    if (!NativeModules.DeviceSignalsModule?.isPackageInstalled) {
-      return 'unknown';
-    }
-
-    const [hasGoogleFit, hasGooglePlayServices] = await Promise.all([
-      isAndroidPackageInstalled(GOOGLE_FIT_PACKAGE),
-      isAndroidPackageInstalled(GOOGLE_PLAY_SERVICES_PACKAGE),
-    ]);
-
-    if (!hasGooglePlayServices) {
-      return 'googlePlayServicesMissing';
-    }
-
-    if (!hasGoogleFit) {
-      return 'googleFitMissing';
-    }
-
-    return 'available';
-  };
 
 export const openAndroidAppSettings = async (
   packageName: string,
@@ -207,15 +172,6 @@ export const openAndroidApp = async (packageName: string): Promise<boolean> => {
 
   return false;
 };
-
-export const openGoogleFit = async (): Promise<boolean> =>
-  openAndroidApp(GOOGLE_FIT_PACKAGE);
-
-export const openGoogleFitSettings = async (): Promise<boolean> =>
-  openAndroidAppSettings(GOOGLE_FIT_PACKAGE);
-
-export const openGooglePlayServicesSettings = async (): Promise<boolean> =>
-  openAndroidAppSettings(GOOGLE_PLAY_SERVICES_PACKAGE);
 
 /**
  * Silently detect timezone shifts. Stores a baseline offset and compares

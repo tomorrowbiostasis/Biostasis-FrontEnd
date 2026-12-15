@@ -437,16 +437,16 @@ const translations: ITranslation = {
             "Il tuo dispositivo indossabile deve essere associato al tuo iPhone per sincronizzare i dati sanitari. Assicurati che sia correttamente associato. In caso contrario, segui le istruzioni nell'app complementare del dispositivo.",
         },
         googleFit: {
-          title: 'Autentica Google Fit',
+          title: 'Collega Health Connect',
           description:
-            "Utilizziamo Google Fit per recuperare i dati sulla salute. Autenticare e configurare l'app companion del dispositivo. Alcuni dispositivi non sono in grado di sincronizzarsi con Google Fit. In questo caso, scegliere il sistema di attivazione basato sul tempo",
-          connect: "Connetti l'app a Google Fit",
+            "Utilizziamo Health Connect per recuperare i dati sulla salute. Consenti l'accesso e attiva la sincronizzazione dell'app companion del dispositivo con Health Connect.",
+          connect: "L'app del dispositivo si sincronizza con Health Connect",
           alertTitle1: 'Authenticate',
           alertDescription1:
-            "Autenticare Google Fit per consentire a Biostasis di accedere ai dati sanitari del registratore. Se non avete installato l'app Google Fit, installatela prima da Google Play",
-          alertTitle2: 'Aggiungi Google Fit',
+            'Consenti a Biostasis di leggere frequenza cardiaca e passi in Health Connect, anche in background. Se Health Connect non è installato, installalo da Google Play.',
+          alertTitle2: 'Sincronizza il dispositivo con Health Connect',
           alertDescription2:
-            "Aprire la sezione Preferenze nell'applicazione companion dell'orologio o del fitness band. Trovare la sezione Aggiungi account o una sezione simile. Scegliere Google Fit e superare la procedura di autorizzazione",
+            "Apri l'app companion dell'orologio o del fitness band e attiva la sincronizzazione con Health Connect.",
         },
         backgroundModes: {
           title: 'Abilita le modalità di sfondo',

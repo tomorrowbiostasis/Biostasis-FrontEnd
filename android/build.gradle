@@ -2,7 +2,7 @@
 buildscript {
     ext {
         buildToolsVersion = "35.0.0"
-        minSdkVersion = 24
+        minSdkVersion = 26
         compileSdkVersion = 35
         targetSdkVersion = 35
         ndkVersion = "28.2.13676358"
@@ -25,6 +25,13 @@ plugins {
 }
 
 allprojects {
+    // react-native-health-connect asks for connect-client 1.1.0, which needs
+    // compileSdk 36 and AGP 8.9.1. 1.1.0-beta01 is the newest release that
+    // builds with this RN 0.77 toolchain (compileSdk 35, AGP 8.7) and has the
+    // background-read API. Lift this pin when the toolchain moves to SDK 36.
+    configurations.all {
+        resolutionStrategy.force 'androidx.health.connect:connect-client:1.1.0-beta01'
+    }
     repositories {
         google()
         mavenCentral()

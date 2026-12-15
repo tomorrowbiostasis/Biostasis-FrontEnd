@@ -3,7 +3,7 @@ import AsyncStorage, {
 } from '@react-native-async-storage/async-storage';
 import {intervalsConfig} from '~/constants/settings.constants';
 import {AsyncStorageEnum} from '~/services/AsyncStorage.service/AsyncStorage.types';
-import {IBioData} from '~/services/GoogleFit.types';
+import {IBioData} from '~/services/BioCheck.types';
 
 // Main function for calculating and managing recommended periods
 export const recommendationSystem = async (

@@ -36,6 +36,9 @@ export interface IUser {
   positiveInfoPeriod?: number; // setting for positive info driven trigger
   pulseBasedTriggerIOSHealthPermissions?: boolean;
   pulseBasedTriggerIOSAppleWatchPaired?: boolean;
+  // The two *GoogleFit* flags keep their backend field names but now track
+  // Health Connect on Android: ConnectedToGoogleFit = the wearable writes to
+  // Health Connect, GoogleFitAuthenticated = this app holds the read grant.
   pulseBasedTriggerConnectedToGoogleFit?: boolean;
   pulseBasedTriggerBackgroundModesEnabled?: boolean;
   pulseBasedTriggerGoogleFitAuthenticated?: boolean;
