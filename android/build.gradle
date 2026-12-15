@@ -1,10 +1,10 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     ext {
-        buildToolsVersion = "35.0.0"
+        buildToolsVersion = "36.0.0"
         minSdkVersion = 26
-        compileSdkVersion = 35
-        targetSdkVersion = 35
+        compileSdkVersion = 36
+        targetSdkVersion = 36
         ndkVersion = "28.2.13676358"
         kotlinVersion = "1.9.24"
     }
@@ -13,7 +13,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle:8.6.0")
+        classpath("com.android.tools.build:gradle:8.10.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
         classpath("com.google.gms:google-services:4.4.4")
         classpath("com.google.firebase:firebase-crashlytics-gradle:3.0.7")
@@ -25,13 +25,6 @@ plugins {
 }
 
 allprojects {
-    // react-native-health-connect asks for connect-client 1.1.0, which needs
-    // compileSdk 36 and AGP 8.9.1. 1.1.0-beta01 is the newest release that
-    // builds with this RN 0.77 toolchain (compileSdk 35, AGP 8.7) and has the
-    // background-read API. Lift this pin when the toolchain moves to SDK 36.
-    configurations.all {
-        resolutionStrategy.force 'androidx.health.connect:connect-client:1.1.0-beta01'
-    }
     repositories {
         google()
         mavenCentral()
