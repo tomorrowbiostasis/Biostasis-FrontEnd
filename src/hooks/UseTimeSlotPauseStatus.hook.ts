@@ -1,11 +1,15 @@
 import dayjs from 'dayjs';
 import {useCallback, useEffect, useState} from 'react';
+import {AppState} from 'react-native';
 import {automatedEmergencyActiveTimeSlots} from '~/redux/automatedEmergency/selectors';
 import {useAppSelector} from '~/redux/store/hooks';
+import useInterval from './UseInterval.hook';
 import {
   isBetweenStartAndEnd,
   parseTimeFromTimeSlotToToday,
 } from '~/services/Date.service';
+
+const PAUSE_STATUS_REFRESH_MS = 30000;
 
 const isPauseSetToday = (days: number[]) => days.includes(dayjs().day());
 
@@ -28,9 +32,26 @@ export const useTimeSlotPauseStatus = () => {
     return slotPause.length ? Math.max(...slotPause) : undefined;
   }, [activeTimeSlots]);
 
-  useEffect(() => {
+  const refreshPauseStatus = useCallback(() => {
     setIsSlotPause(isPauseTimeFromTimeSlot());
-  }, [activeTimeSlots, isPauseTimeFromTimeSlot]);
+  }, [isPauseTimeFromTimeSlot]);
+
+  useEffect(refreshPauseStatus, [refreshPauseStatus]);
+
+  // A pause starts and ends with the clock, without any store change.
+  useInterval(
+    refreshPauseStatus,
+    activeTimeSlots.length ? PAUSE_STATUS_REFRESH_MS : null,
+  );
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', nextState => {
+      if (nextState === 'active') {
+        refreshPauseStatus();
+      }
+    });
+    return () => subscription.remove();
+  }, [refreshPauseStatus]);
 
   return {isSlotPause};
 };

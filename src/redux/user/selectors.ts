@@ -1,3 +1,5 @@
+import {createSelector} from '@reduxjs/toolkit';
+
 import {RootState} from '../store';
 import {IUser, IUserState} from './user.slice';
 
@@ -62,25 +64,23 @@ export const testMessageSelector = (
   state: RootState,
 ): IUserState['testMessage'] => state.user.testMessage;
 
-export const automatedEmergencySettingsSelector = (
-  state: RootState,
-): AutomatedEmergencySettings => {
-  const {
+// Memoized: a new object per call would re-render its users on every store change.
+export const automatedEmergencySettingsSelector = createSelector(
+  (state: RootState): IUser => state.user.user,
+  ({
     automatedEmergency,
     regularPushNotification,
     readManual,
     positiveInfoPeriod,
     frequencyOfRegularNotification,
-  } = state.user.user;
-
-  return {
+  }): AutomatedEmergencySettings => ({
     frequencyOfRegularNotification,
     positiveInfoPeriod,
     automatedEmergency,
     regularPushNotification,
     readManual,
-  };
-};
+  }),
+);
 
 export const accountSettingsSelector = (state: RootState): AccountSettings => {
   const {allowNotifications, tipsAndTricks} = state.user.user;

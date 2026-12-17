@@ -1,4 +1,4 @@
-import {createSlice, PayloadAction} from '@reduxjs/toolkit';
+import {createSlice, original, PayloadAction} from '@reduxjs/toolkit';
 
 export type HealthData = {
   heartRate: number;
@@ -82,7 +82,12 @@ const healthSlice = createSlice({
   reducers: {
     setHealthData(state, action: PayloadAction<HealthData>) {
       state.data = action.payload;
-      state.allData = upsertHealthEntry(state.allData, action.payload);
+      // Work on the plain array: going through the draft wraps every entry in a
+      // proxy, which gets slow as the history grows.
+      state.allData = upsertHealthEntry(
+        original(state.allData) ?? state.allData,
+        action.payload,
+      );
     },
     setAllHealthData(state, action: PayloadAction<HealthData[]>) {
       state.allData = [...action.payload]
