@@ -1,6 +1,8 @@
 export enum AsyncStorageEnum {
   RetryGeoPosition = '@retryGeoPosition',
-  GoogleFitAuthorized = '@googleFitAuthorized',
+  HealthConnectAuthorized = '@healthConnectAuthorized',
+  // Grant cache of the removed Google Fit integration; only read to migrate.
+  LegacyGoogleFitAuthorized = '@googleFitAuthorized',
   HasSeenOnboarding = '@hasSeenOnboarding',
   LastSavedPushToken = '@lastSavedPushToken',
   PersistedAutomatedEmergencySettings = 'persist:automatedEmergency',

@@ -759,7 +759,7 @@ const translations: ITranslation = {
           sourceLabel: 'Überwachungsquelle',
           sourceBio: 'Health-App',
           sourceBioIos: 'Apple Health',
-          sourceBioAndroid: 'Google Fit',
+          sourceBioAndroid: 'Health Connect',
           healthDataLabel: 'Datenstatus',
           healthDataConnected: 'Aktuelle Daten werden empfangen',
           healthDataMissing: 'Wartet auf aktuelle Daten',
@@ -832,9 +832,9 @@ const translations: ITranslation = {
           subtitle:
             'Erlauben Sie Benachrichtigungen, Standortzugriff und Zugriff auf die Health-App, bevor Sie fortfahren.',
           subtitleAndroid:
-            'Erlauben Sie Benachrichtigungen, Standortzugriff und Zugriff auf Google Fit, bevor Sie fortfahren.',
+            'Erlauben Sie Benachrichtigungen, Standortzugriff und Zugriff auf Health Connect, bevor Sie fortfahren.',
           googleFitOnlySubtitle:
-            'Benachrichtigungen und Standort sind bereits erlaubt. Bestätigen Sie den Google-Fit-Zugriff, um die Einrichtung abzuschließen.',
+            'Benachrichtigungen und Standort sind bereits erlaubt. Bestätigen Sie den Health-Connect-Zugriff, um die Einrichtung abzuschließen.',
           notificationsTitle: 'Benachrichtigungen',
           notificationsSubtitle:
             'Erforderlich, damit die mobile App Check-ins und Notfallwarnungen senden kann.',
@@ -845,7 +845,7 @@ const translations: ITranslation = {
           healthSubtitleIos:
             'Verbinden Sie Apple Health, damit die mobile App aktuelle Gesundheits- und Bewegungssignale prüfen kann.',
           healthSubtitleAndroid:
-            'Verbinden Sie Google Fit, damit die mobile App aktuelle Gesundheits- und Bewegungssignale prüfen kann.',
+            'Verbinden Sie Health Connect, damit die mobile App aktuelle Gesundheits- und Bewegungssignale prüfen kann.',
           healthOptionalHint:
             'Sie können fortfahren, sobald der Zugriff auf die Health-App verbunden ist, auch wenn noch keine aktuellen Daten angezeigt werden.',
           required: 'Erforderlich',
@@ -856,26 +856,26 @@ const translations: ITranslation = {
           connectAction: 'Verbinden',
           checkHealthAction: 'Gesundheitszugriff prüfen',
           healthCheckSuccess: 'Gesundheitszugriff bestätigt',
-          healthCheckSuccessAndroid: 'Google-Fit-Zugriff bestätigt',
+          healthCheckSuccessAndroid: 'Health-Connect-Zugriff bestätigt',
           healthCheckFailed:
             'Der Zugriff auf die Health-App konnte noch nicht bestätigt werden. Prüfen Sie die Berechtigungen und versuchen Sie es erneut.',
           healthCheckFailedAndroid:
-            'Der Zugriff auf Google Fit konnte noch nicht bestätigt werden. Bestätigen Sie den Zugriff im Google-Anmeldefenster und versuchen Sie es erneut.',
-          googleFitAccessTitle: 'Google-Fit-Zugriff bestätigen',
+            'Der Zugriff auf Health Connect konnte noch nicht bestätigt werden. Erlauben Sie in Health Connect Herzfrequenz, Schritte und Hintergrundzugriff und versuchen Sie es erneut.',
+          googleFitAccessTitle: 'Health-Connect-Zugriff bestätigen',
           googleFitAccessDescription:
-            'Health-Tracking kann in Google Fit aktiviert sein, aber Tomorrow Bio benötigt weiterhin einen separaten Zugriff. Wenn das Google-Anmeldefenster geöffnet wird, wählen Sie Ihr Konto aus und bestätigen Sie den Zugriff.',
+            'Tomorrow Bio muss Herzfrequenz und Schritte aus Health Connect lesen, auch wenn die App im Hintergrund ist. Erlauben Sie alle angefragten Berechtigungen und versuchen Sie es erneut.',
           googleFitAuthCancelled:
-            'Die Google-Fit-Anmeldung wurde abgebrochen. Wählen Sie Ihr Konto aus und bestätigen Sie den Zugriff, wenn Sie dazu aufgefordert werden.',
-          openGoogleFit: 'Google Fit öffnen',
+            'Der Health-Connect-Zugriff wurde nicht erteilt. Erlauben Sie Herzfrequenz, Schritte und Hintergrundzugriff, wenn Sie dazu aufgefordert werden.',
+          openGoogleFit: 'Health Connect öffnen',
           tryGoogleFitAgain: 'Erneut versuchen',
           googleFitMissing:
-            'Google Fit ist nicht installiert. Installieren Sie Google Fit aus Google Play, melden Sie sich an und versuchen Sie es erneut.',
+            'Health Connect ist auf diesem Gerät nicht verfügbar.',
           googlePlayServicesTitle:
-            'Google Play-Dienste benötigen Aufmerksamkeit',
+            'Health Connect erforderlich',
           googlePlayServicesMissing:
-            'Google Play-Dienste fehlen oder sind deaktiviert. Aktualisieren Sie Google Play-Dienste und versuchen Sie es erneut.',
+            'Health Connect fehlt oder ist veraltet. Installieren oder aktualisieren Sie es aus Google Play und versuchen Sie es erneut.',
           openGooglePlayServicesSettings:
-            'Play-Dienste-Einstellungen öffnen',
+            'Google Play öffnen',
           allowedAction: 'Erlaubt',
           connectedAction: 'Verbunden',
           allSetTitle: 'Die erforderlichen Berechtigungen sind bereits aktiv',
@@ -973,16 +973,16 @@ const translations: ITranslation = {
             'Dein Wearable-Gerät sollte mit deinem iPhone gekoppelt sein, um Gesundheitsdaten zu synchronisieren. Bitte stelle sicher, dass es korrekt gekoppelt ist. Falls nicht, folge den Anweisungen in der Begleit-App des Geräts.',
         },
         googleFit: {
-          title: 'Google Fit authentifizieren',
+          title: 'Health Connect verbinden',
           description:
-            'Wir verwenden Google Fit, um Ihre Gesundheitsdaten abzurufen. Bitte authentifizieren Sie sich und konfigurieren Sie die Begleit-App des Geräts. Einige Geräte können nicht mit Google Fit synchronisiert werden. Bitte wählen Sie in diesem Fall das zeitbasierte Auslösesystem.',
-          connect: 'App mit Google Fit verbinden',
+            'Verwendet Gesundheitsdaten aus Health Connect oder einem verbundenen Wearable.',
+          connect: 'Wearable-App synchronisiert mit Health Connect',
           alertTitle1: 'Authentifizieren',
           alertDescription1:
-            'Bitte authentifizieren Sie Google Fit, damit Biostasis auf die Gesundheitsdaten Ihres Rekorders zugreifen kann. Wenn Sie die Google Fit App nicht installiert haben, installieren Sie sie bitte zuerst von Google Play.',
-          alertTitle2: 'Google Fit hinzufügen',
+            'Bitte erlauben Sie Tomorrow.bio, Herzfrequenz und Schritte in Health Connect zu lesen, auch im Hintergrund. Falls Health Connect fehlt, installieren Sie es aus Google Play.',
+          alertTitle2: 'Wearable mit Health Connect synchronisieren',
           alertDescription2:
-            'Bitte öffnen Sie den Abschnitt Einstellungen in Ihrer Uhr/Fitnessband-Begleit-App. Suchen Sie dann den Abschnitt Konten hinzufügen oder einen ähnlichen Abschnitt. Wählen Sie Google Fit und durchlaufen Sie dann den Autorisierungsprozess.',
+            'Öffnen Sie die Begleit-App Ihrer Uhr oder Ihres Fitnessbands und aktivieren Sie die Synchronisierung mit Health Connect, damit Herzfrequenz und Schritte Tomorrow.bio erreichen.',
         },
         backgroundModes: {
           title: 'Hintergrundmodi aktivieren',

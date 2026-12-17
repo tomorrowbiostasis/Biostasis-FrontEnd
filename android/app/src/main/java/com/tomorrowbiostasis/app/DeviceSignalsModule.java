@@ -8,6 +8,8 @@ import android.net.Uri;
 import android.provider.Settings;
 
 import androidx.annotation.NonNull;
+import androidx.health.connect.client.HealthConnectClient;
+import androidx.health.connect.client.HealthConnectFeatures;
 
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -38,6 +40,28 @@ public class DeviceSignalsModule extends ReactContextBaseJavaModule {
             } else {
                 promise.resolve(false);
             }
+        } catch (Exception e) {
+            promise.resolve(false);
+        }
+    }
+
+    /**
+     * Whether this device's Health Connect lets apps read while in the
+     * background (READ_HEALTH_DATA_IN_BACKGROUND). The bio check runs from a
+     * background task, so without this feature it cannot read anything.
+     */
+    @ReactMethod
+    public void isHealthConnectBackgroundReadAvailable(Promise promise) {
+        try {
+            Context context = getReactApplicationContext();
+            if (HealthConnectClient.getSdkStatus(context) != HealthConnectClient.SDK_AVAILABLE) {
+                promise.resolve(false);
+                return;
+            }
+            HealthConnectClient client = HealthConnectClient.getOrCreate(context);
+            int status = client.getFeatures().getFeatureStatus(
+                    HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_IN_BACKGROUND);
+            promise.resolve(status == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE);
         } catch (Exception e) {
             promise.resolve(false);
         }

@@ -5,16 +5,16 @@
 2. **UseBioTriggerValid**: Check the conditions for the automated system (bio-based trigger):
 
 - IOS: automated system, bio trigger and Apple watch connected switches all on
-- Android: automated system, bio trigger, Google Fit authentication, Google Fit connected and Background mode switches all on.
+- Android: automated system, bio trigger, Health Connect authentication, wearable synced to Health Connect and Background mode switches all on.
 
 3. **UseDidUpdateEffect**: Make sure to not render the useEffect hook multiple times on the same screen.
 
 4. **UseGeoPosition**: Get the current location.
 
-5. **UseGoogleFitAuthStatus**: There are two hooks:
+5. **UseHealthConnectAuthStatus**: There are two hooks:
 
-- IOS: we don't use Google Fit with IOS devices so it will return null values.
-- Android: Make sure that the user is connected to a Google Fit account.
+- IOS: Health Connect is Android only, so it returns false values.
+- Android: requests and caches the Health Connect read grant (heart rate, resting heart rate, steps, background read).
 
 6. **UseInterval**: Hook used with the manual emergency process to manage the **_Starting an emergency_** counter.
 

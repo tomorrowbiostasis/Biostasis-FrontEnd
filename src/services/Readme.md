@@ -24,7 +24,7 @@ This is a small description of the services that the application uses to be func
 
 11. **Env**: Get the environment variables from the `.env` files.
 
-12. **GoogleFit**: Only on Android, Used to fetch the health data for the user from their Google Fit account.
+12. **HealthConnect**: Only on Android. Reads heart rate, resting heart rate and steps from Health Connect for the bio check (Google Fit was removed: its APIs end in 2026).
 
 13. **Location**: Fetch the user's location and create a Google map URL to be saved and sent to the user's emergency contacts.
 

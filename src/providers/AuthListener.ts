@@ -5,8 +5,9 @@ import {useAppDispatch} from '~/redux/store/hooks';
 import {getAwsUser} from '~/services/Amazon.service';
 import {Hub} from '@aws-amplify/core';
 import {setAuthSessionResolved, setIsAuthed} from '~/redux/auth/auth.slice';
-import {clearUser} from '~/redux/user/user.slice';
-import {getUser} from '~/redux/user/thunks';
+import {clearUser, IUser} from '~/redux/user/user.slice';
+import {getUser, updateUser} from '~/redux/user/thunks';
+import {migrateFromGoogleFit} from '~/services/HealthConnect.service';
 import {getTimeSlot} from '~/redux/automatedEmergency/thunks';
 import {getEmergencyContacts} from '~/redux/emergencyContacts/thunks';
 import {setLoadingInitData} from '~/redux/config/config.slice';
@@ -101,13 +102,24 @@ const AuthListener = () => {
         const contactsPromise = dispatch(getEmergencyContacts());
         const timeSlotPromise = dispatch(getTimeSlot());
 
-        const userResult = await userPromise;
+        let userResult = await userPromise;
         if (userResult.meta.requestStatus === 'rejected') {
           console.log(
             '[AuthListener] getUser failed, retrying in 1s...',
           );
           await new Promise(resolve => setTimeout(resolve, 1000));
-          await dispatch(getUser());
+          userResult = await dispatch(getUser());
+        }
+        if (isAndroid && userResult.meta.requestStatus === 'fulfilled') {
+          const {clearServerAuthenticatedFlag} = await migrateFromGoogleFit(
+            (userResult.payload as IUser | undefined)
+              ?.pulseBasedTriggerGoogleFitAuthenticated,
+          );
+          if (clearServerAuthenticatedFlag) {
+            dispatch(
+              updateUser({pulseBasedTriggerGoogleFitAuthenticated: false}),
+            );
+          }
         }
         await Promise.allSettled([contactsPromise, timeSlotPromise]);
       } catch (e) {

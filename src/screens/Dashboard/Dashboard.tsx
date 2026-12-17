@@ -44,7 +44,7 @@ import {
   updateUser,
 } from '~/redux/user/thunks';
 import {requestLatestHealthData, getHealthDataEmitter, isIOS} from '~/utils';
-import {recentBioData} from '~/services/GoogleFit.service';
+import {recentBioData} from '~/services/HealthConnect.service';
 import {IUser} from '~/redux/user/user.slice';
 import {timestampToISOWithOffset} from '~/services/TimeSlot.service/LocalToApi';
 import {setHealthData, setAllHealthData} from '~/redux/health/health.slice';

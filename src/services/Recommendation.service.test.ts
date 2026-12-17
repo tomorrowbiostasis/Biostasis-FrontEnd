@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage/jest/async-storage-mock';
-import {IBioData} from './GoogleFit.types';
+import {IBioData} from './BioCheck.types';
 import {
   getStoredData,
   isSameData,
