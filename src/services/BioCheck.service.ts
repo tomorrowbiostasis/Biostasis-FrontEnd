@@ -1,7 +1,17 @@
 import {AsyncStorageService} from './AsyncStorage.service/AsyncStorage.service';
 import {AsyncStorageEnum} from './AsyncStorage.service/AsyncStorage.types';
 import {getUserPersistedSettings} from './AsyncStorage.service/helpers';
-import {recentBioDataResult} from './HealthConnect.service';
+import {
+  recentBioDataResult,
+  RecentBioDataUnavailableReason,
+} from './HealthConnect.service';
+
+const HEALTH_ACCESS_REASONS: RecentBioDataUnavailableReason[] = [
+  'not-authorized',
+  'invalid-authorization-cache',
+  'native-authorization-failed',
+  'background-read-not-granted',
+];
 import API from './API.service';
 import {stopBackgroundFetch, updateLocation} from './Background.service';
 import {navigate} from '~/navigators';
@@ -87,10 +97,18 @@ export const checkForBioData = async () => {
         '0',
       );
       console.warn('-> BIO CHECK UNAVAILABLE:', result.reason);
-      await updateNotification(
-        i18n.t('bioCheck.messages.networkError'),
-        i18n.t('bioCheck.messages.checkConnection'),
-      );
+      if (HEALTH_ACCESS_REASONS.includes(result.reason)) {
+        // Name the real cause: these are permission problems, not network ones.
+        await updateNotification(
+          i18n.t('bioCheck.messages.healthAccessOff'),
+          i18n.t('bioCheck.messages.reconnectHealthConnect'),
+        );
+      } else {
+        await updateNotification(
+          i18n.t('bioCheck.messages.networkError'),
+          i18n.t('bioCheck.messages.checkConnection'),
+        );
+      }
       return;
     }
 

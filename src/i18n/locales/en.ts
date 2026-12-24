@@ -1400,6 +1400,9 @@ const translations = {
   },
   bioCheck: {
     messages: {
+      healthAccessOff: 'Health Connect access is off',
+      reconnectHealthConnect:
+        'Open the app and connect Health Connect again, including background access',
       unableToSendEmergency: 'Unable to send emergency',
       airPlaneOff: 'Please turn Airplane Mode OFF',
       networkError: 'Network error',

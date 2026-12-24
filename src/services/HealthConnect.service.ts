@@ -117,6 +117,9 @@ export const getHealthConnectAvailability =
  * background check cannot read anything, so setup must say so.
  * Returns null when the native check is not available.
  */
+export const BACKGROUND_READ_UNSUPPORTED_MESSAGE =
+  'This phone does not let apps read health data in the background, so the pulse-based check cannot run. Please use the time-based check-in instead.';
+
 export const isBackgroundReadSupported = async (): Promise<boolean | null> => {
   try {
     const fn =
@@ -153,14 +156,21 @@ export const authenticateHealthConnectDetailed =
         };
       }
 
+      // The pulse-based trigger runs in a background task, so it cannot work
+      // where Health Connect never allows background reads. Refuse setup
+      // instead of reporting success and then failing every check silently.
       const backgroundSupported = await isBackgroundReadSupported();
+      if (backgroundSupported === false) {
+        return {
+          success: false,
+          message: BACKGROUND_READ_UNSUPPORTED_MESSAGE,
+        };
+      }
       const toRequest: (Permission | BackgroundAccessPermission)[] = [
         ...REQUIRED_READ_PERMISSIONS,
         ...OPTIONAL_READ_PERMISSIONS,
       ];
-      if (backgroundSupported !== false) {
-        toRequest.push(BACKGROUND_READ_PERMISSION);
-      }
+      toRequest.push(BACKGROUND_READ_PERMISSION);
 
       await requestPermission(toRequest);
       // Re-read the grant rather than trusting the request result: the user
@@ -179,7 +189,7 @@ export const authenticateHealthConnectDetailed =
         granted,
         BACKGROUND_READ_PERMISSION,
       );
-      if (backgroundSupported && !backgroundReadGranted) {
+      if (!backgroundReadGranted) {
         return {
           success: false,
           message: 'Background read access is required',
