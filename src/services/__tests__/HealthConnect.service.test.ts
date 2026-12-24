@@ -3,6 +3,7 @@ import {AppState, NativeModules, Platform} from 'react-native';
 import {AsyncStorageEnum} from '../AsyncStorage.service/AsyncStorage.types';
 import {
   authenticateHealthConnectDetailed,
+  BACKGROUND_READ_UNSUPPORTED_MESSAGE,
   migrateFromGoogleFit,
   recentBioDataResult,
 } from '../HealthConnect.service';
@@ -341,16 +342,26 @@ describe('authenticateHealthConnectDetailed', () => {
     });
   });
 
-  it('does not ask for background read where the device cannot grant it', async () => {
+  it('refuses setup where the device cannot read in the background', async () => {
     NativeModules.DeviceSignalsModule.isHealthConnectBackgroundReadAvailable.mockResolvedValue(
       false,
     );
     mockGetGrantedPermissions.mockResolvedValue([HR, RHR, STEPS]);
     await expect(authenticateHealthConnectDetailed()).resolves.toEqual({
-      success: true,
-      backgroundReadGranted: false,
+      success: false,
+      message: BACKGROUND_READ_UNSUPPORTED_MESSAGE,
     });
-    expect(mockRequestPermission).toHaveBeenCalledWith([HR, STEPS, RHR]);
+    expect(mockRequestPermission).not.toHaveBeenCalled();
+  });
+
+  it('fails when the background feature check is unavailable and background read is refused', async () => {
+    delete NativeModules.DeviceSignalsModule
+      .isHealthConnectBackgroundReadAvailable;
+    mockGetGrantedPermissions.mockResolvedValue([HR, RHR, STEPS]);
+    await expect(authenticateHealthConnectDetailed()).resolves.toEqual({
+      success: false,
+      message: 'Background read access is required',
+    });
   });
 
   it('reports Health Connect missing without opening a dialog', async () => {

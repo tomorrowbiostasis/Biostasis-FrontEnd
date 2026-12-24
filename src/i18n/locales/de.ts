@@ -1367,6 +1367,9 @@ const translations: ITranslation = {
   },
   bioCheck: {
     messages: {
+      healthAccessOff: 'Kein Zugriff auf Health Connect',
+      reconnectHealthConnect:
+        'Öffnen Sie die App und verbinden Sie Health Connect erneut, auch mit Zugriff im Hintergrund',
       unableToSendEmergency: 'Notruf kann nicht gesendet werden',
       airPlaneOff: 'Bitte schalten Sie den Flugzeugmodus aus',
       networkError: 'Netzwerkfehler',
