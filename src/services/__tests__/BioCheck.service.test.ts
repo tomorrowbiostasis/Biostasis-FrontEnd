@@ -326,6 +326,19 @@ describe('checkForBioData — unavailable health integration', () => {
     );
     expect(mockNavigate).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ['background-read-not-granted', 'bioCheck.messages.healthAccessOff'],
+    ['native-authorization-failed', 'bioCheck.messages.healthAccessOff'],
+    ['query-failed', 'bioCheck.messages.networkError'],
+  ])('notifies about %s with %s', async (reason, title) => {
+    mockRecentBioDataResult.mockResolvedValue({status: 'unavailable', reason});
+    await checkForBioData();
+    expect(mockUpdateNotification).toHaveBeenLastCalledWith(
+      title,
+      expect.any(String),
+    );
+  });
 });
 
 // ─────────────────────────────────────────────────────────

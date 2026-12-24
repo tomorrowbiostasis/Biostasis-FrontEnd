@@ -827,6 +827,9 @@ const translations: ITranslation = {
   },
   bioCheck: {
     messages: {
+      healthAccessOff: 'Accesso a Health Connect disattivato',
+      reconnectHealthConnect:
+        "Apri l'app e ricollega Health Connect, incluso l'accesso in background",
       unableToSendEmergency: "Impossibile inviare l'emergenza",
       airPlaneOff: 'Disattivare la modalità aereo',
       networkError: 'Errore di rete',
